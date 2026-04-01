@@ -24,4 +24,25 @@ These integrations are optional and can be enabled later.
 
 Ideal for users who want the convenience of automated transcription while maintaining complete control and privacy over their audio data.
 
+## Installation & Setup
+
+1. Install Python
+Ensure Python 3.x is installed on your machine.
+
+2. Create & Activate a Virtual Environment
+    python -m venv venv
+    source venv/bin/activate   # macOS/Linux
+    venv\Scripts\activate      # Windows
+
+3. Install Dependencies
+    pip install -r req.txt
+
+4. Run the App
+    python ./app.py
+
+5. Open the Local UI
+    Visit the local link printed in your terminal (e.g., http://127.0.0.1:5000).
+
+The web interface provides start/stop controls and lets you quickly copy generated transcriptions.
+
 ***
