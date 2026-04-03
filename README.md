@@ -2,47 +2,43 @@
 
 # Local Whisper Transcription Service
 
-This project provides a fully local transcription service powered by OpenAI’s Whisper model. All audio processing happens directly on your laptop—**no data ever leaves your machine**.
+Fully local, offline speech-to-text powered by OpenAI's Whisper (`base` model). All audio stays on your machine — nothing is sent to the cloud.
 
 ## Features
 
-*   **Local Whisper Installation**  
-    Run high‑quality speech‑to‑text transcription entirely offline.
+- **Daily log mode** — continuous recording, transcripts stored per day in a local SQLite database
+- **Ad-hoc mode** — one-off session, transcript returned directly without being saved
+- **Summary & action items** — stub hooks ready to wire up to any AI API
+- No internet required after setup
 
-*   **Simple, Local UI**
-    *   Transcribe audio logs organized per day
-    *   Create ad‑hoc, one‑off transcription sessions
+## Setup
 
-*   **AI Enhancements (Placeholders Included)**  
-    Hooks are available for integrating AI APIs to generate:
-    *   Summaries
-    *   Action items
+**1. Python virtual environment**
+```bash
+python -m venv venv
+source venv/bin/activate   # macOS/Linux
+venv\Scripts\activate      # Windows
+```
 
-These integrations are optional and can be enabled later.
+**2. Install dependencies**
+```bash
+pip install -r req.txt
+```
 
-## Purpose
+**3. Download the Whisper model**
 
-Ideal for users who want the convenience of automated transcription while maintaining complete control and privacy over their audio data.
+The model is not bundled — download it once before running:
+```bash
+mkdir -p ~/.cache/whisper
+curl -L "https://openaipublic.azureedge.net/main/whisper/models/ed3a0b6b1c0edf879ad9b11b1af5a0e6ab5db9205f891f668f8b0e6c6326e34e/base.pt" \
+  -o ~/.cache/whisper/base.pt
+```
 
-## Installation & Setup
+**4. Run**
+```bash
+python app.py
+```
 
-1. Install Python
-Ensure Python 3.x is installed on your machine.
-
-2. Create & Activate a Virtual Environment
-    python -m venv venv
-    source venv/bin/activate   # macOS/Linux
-    venv\Scripts\activate      # Windows
-
-3. Install Dependencies
-    pip install -r req.txt
-
-4. Run the App
-    python ./app.py
-
-5. Open the Local UI
-    Visit the local link printed in your terminal (e.g., http://127.0.0.1:5000).
-
-The web interface provides start/stop controls and lets you quickly copy generated transcriptions.
+Open [http://127.0.0.1:8000](http://127.0.0.1:8000) in your browser.
 
 ***
