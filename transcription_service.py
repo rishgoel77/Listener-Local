@@ -9,8 +9,10 @@ import whisper
 
 MODEL_SIZE = "base"
 SAMPLE_RATE = 16000
-CHUNK_SECONDS = 15
-
+MIN_CHUNK_SECONDS = 2
+MAX_CHUNK_SECONDS = 30
+SILENCE_THRESHOLD = 0.008
+SILENCE_HOLD_SECONDS = 2
 
 class TranscriptionService:
     def __init__(self, on_transcript: Callable[[date, datetime, str], None]):
@@ -52,7 +54,10 @@ class TranscriptionService:
 
     def _run_loop(self):
         buffer = np.empty((0, 1), dtype=np.float32)
-        chunk_size = SAMPLE_RATE * CHUNK_SECONDS
+        min_chunk_size = SAMPLE_RATE * MIN_CHUNK_SECONDS
+        max_chunk_size = SAMPLE_RATE * MAX_CHUNK_SECONDS
+        silence_hold_samples = SAMPLE_RATE * SILENCE_HOLD_SECONDS
+        silence_samples = 0
 
         while True:
             try:
@@ -63,10 +68,21 @@ class TranscriptionService:
                 continue
 
             buffer = np.concatenate([buffer, data])
+            rms = float(np.sqrt(np.mean(np.square(data))))
+            if rms < SILENCE_THRESHOLD:
+                silence_samples += len(data)
+            else:
+                silence_samples = 0
 
-            if len(buffer) >= chunk_size:
-                audio_chunk = buffer[:chunk_size].flatten()
-                buffer = buffer[chunk_size:]
+            should_flush_on_silence = (
+                len(buffer) >= min_chunk_size and silence_samples >= silence_hold_samples
+            )
+            should_flush_on_max = len(buffer) >= max_chunk_size
+
+            if should_flush_on_silence or should_flush_on_max:
+                audio_chunk = buffer.flatten()
+                buffer = np.empty((0, 1), dtype=np.float32)
+                silence_samples = 0
                 result = self._model.transcribe(audio_chunk, fp16=False)
                 text = result["text"].strip()
                 if text:

@@ -31,6 +31,7 @@ The model is not bundled — download it once before running:
 ```bash
 mkdir -p ~/.cache/whisper
 curl -L "https://openaipublic.azureedge.net/main/whisper/models/ed3a0b6b1c0edf879ad9b11b1af5a0e6ab5db9205f891f668f8b0e6c6326e34e/base.pt" \
+(optional for medium model: 'https://openaipublic.azureedge.net/main/whisper/models/d7440d1dc186f76616474e0ff0b3b6b879abc9d1a4926b7adfa41db2d497ab4f/medium.en.pt' )
   -o ~/.cache/whisper/base.pt
 ```
 
